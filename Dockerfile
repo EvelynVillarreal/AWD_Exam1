@@ -9,7 +9,8 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader
+RUN composer install --no-dev --optimize-autoloader && \
+    cp index.html public/index.html
 
 ENV DB_CONNECTION=pgsql
 ENV DB_HOST=db.lezbfnhzsnzcthrabnoc.supabase.co
@@ -21,4 +22,4 @@ ENV DB_SCHEMA=public
 ENV DATABASE_URL="postgresql://postgres:screamitoutloud@db.lezbfnhzsnzcthrabnoc.supabase.co:5432/postgres"
 
 EXPOSE 8080
-CMD ["php", "-S", "0.0.0.0:8080", "-t", "public/"]
+CMD ["sh", "-lc", "php -S 0.0.0.0:${PORT:-8080} -t public/"]
