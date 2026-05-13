@@ -63,8 +63,13 @@ class Database
             throw new \RuntimeException('Invalid DATABASE_URL format. Use postgres://user:pass@host:port/database');
         }
 
+        $scheme = $parts['scheme'] ?? 'pgsql';
+        if ($scheme === 'postgres' || $scheme === 'postgresql') {
+            $scheme = 'pgsql';
+        }
+
         return [
-            'driver'   => $parts['scheme'] ?? 'pgsql',
+            'driver'   => $scheme,
             'host'     => $parts['host'],
             'port'     => $parts['port'] ?? '5432',
             'database' => ltrim($parts['path'], '/'),
