@@ -14,12 +14,12 @@ RUN composer install --no-dev --optimize-autoloader && \
 
 ENV DB_CONNECTION=pgsql
 ENV DB_HOST=db.lezbfnhzsnzcthrabnoc.supabase.co
-ENV DB_PORT=5432
+ENV DB_PORT=6543
 ENV DB_DATABASE=postgres
 ENV DB_USERNAME=postgres
 ENV DB_PASSWORD=screamitoutloud
 ENV DB_SCHEMA=public
-ENV DATABASE_URL="postgresql://postgres:screamitoutloud@db.lezbfnhzsnzcthrabnoc.supabase.co:5432/postgres"
+ENV DATABASE_URL="postgresql://postgres.lezbfnhzsnzcthrabnoc:screamitoutloud@aws-1-us-east-1.pooler.supabase.com:6543/postgres"
 
 EXPOSE 8080
 CMD ["sh", "-lc", "php -S 0.0.0.0:${PORT:-8080} -t public/"]
